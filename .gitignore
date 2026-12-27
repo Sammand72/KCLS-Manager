@@ -16,5 +16,6 @@ library_crash.log
 # Ignore Python cache files (Python creates these automatically)
 __pycache__/
 
-# Ignore the virtual environment
+# Ignore the main, backup and test virtual environments
 .venv/
+.venv-*/

@@ -51,7 +51,7 @@ Keep real secrets and personal data out of any committed files or templates.
 
 ## Running and testing
 
-Dependencies are managed with [uv](https://docs.astral.sh/uv/). [pyproject.toml](pyproject.toml) lists only the packages the code imports directly (plus `ruff` in the `dev` dependency group); [uv.lock](uv.lock) pins every package, including the ones pulled in by others, for all platforms. [.python-version](.python-version) pins Python 3.12. Install everything into `.venv` with:
+Dependencies are managed with [uv](https://docs.astral.sh/uv/). [pyproject.toml](pyproject.toml) lists only the packages the code imports directly (plus `ruff` in the `dev` dependency group); [uv.lock](uv.lock) pins every package, including the ones pulled in by others, for all platforms. [.python-version](.python-version) pins Python 3.15. Install everything into `.venv` with:
 
 ```bash
 uv sync

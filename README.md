@@ -9,8 +9,7 @@ A headless Python automation script that silently monitors an email inbox for Ki
 
 ## Features
 
-* Uses IMAP to find all unread automated library emails matching the relevant subject, not just the latest one.
-* Handles multiple books in a single email and calculates days remaining until the deadline.
+* Uses IMAP to find and parse all entries in all the unread automated library emails in the inbox. 
 * Maps different library card numbers to specific users.
 * Adds the pickup library's street address to hold-task notes and descriptions.
 * Creates due-date tasks for all books on a checkout receipt, including books that were not holds
@@ -18,7 +17,7 @@ A headless Python automation script that silently monitors an email inbox for Ki
 * Auto-updates due tasks when renewal emails show up, and completes the task when there is a check-in email
 * Renames due tasks to `OVERDUE KCLS book due: ...` when an overdue notice arrives (or adds one if the book had no task yet)
 * Attributes every email to a family member by the address it was sent to, so several family members can auto-forward their KCLS emails into one inbox
-* Designed to run on startup via Windows Task Scheduler/Linux Cron with separate library records and operational logs.
+* Designed to run via Windows Task Scheduler/Linux Cron with separate library records and operational logs.
 
 ## Logs
 
@@ -46,7 +45,7 @@ Then, from the project folder:
 uv sync
 ```
 
-That one command creates a `.venv` virtual environment (downloading Python 3.12 if you don't have it) and installs the exact package versions recorded in `uv.lock`. Run it again whenever `pyproject.toml` or `uv.lock` changes.
+That one command creates a `.venv` virtual environment (downloading Python 3.15 if you don't have it) and installs the exact package versions recorded in `uv.lock`. Run it again whenever `pyproject.toml` or `uv.lock` changes.
 
 To run anything inside that environment, put `uv run` in front of it (no need to activate the venv):
 
@@ -54,7 +53,9 @@ To run anything inside that environment, put `uv run` in front of it (no need to
 uv run src/kcls_parser.py
 ```
 
-Remember to select the `.venv` interpreter in your editor too (in VS Code: Ctrl+Shift+P -> "Python: Select Interpreter"), otherwise it won't recognize the installed packages even though they're there.
+On Windows, use `.venv\Scripts\python.exe` for the Python path.
+
+Remember to select the `.venv` interpreter in your editor otherwise it won't recognize the installed packages even when present.
 
 ### Adding or upgrading packages
 
